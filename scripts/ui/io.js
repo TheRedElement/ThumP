@@ -9,7 +9,7 @@ import { downloadArrAsCsv, downloadObjectAsJson, loadJSON, showError } from "../
 /**
  * returs quantities describing the schema of some file
  * @param {File} file
- *  - some file to get schema quantities of 
+ *  - some file to get schema quantities of
  * @returns {Object}
  *  - inferred schema parameters
  */
@@ -32,14 +32,14 @@ export async function fillThumbnails() {
     //get parameters and files
     const fileUploadElement = document.getElementById("file-upload");
     const objPerPage = document.getElementById("obj-per-page").value;
-    
+
     //infer schema from first uploaded file
     const fileSchema = await getSchema(fileUploadElement.files[0]);
     METADATA["filesUploaded"] = [...fileUploadElement.files].map(f => f.name);                               //store some metadata
 
     //reset `THUMBNAILS`
     Object.keys(THUMBNAILS).forEach(key => delete THUMBNAILS[key]);
-    
+
     //populate thumbnails with relevant entries
     const pageIndex = document.getElementById("pagenumber").value;
     let fileIdx = Math.trunc(objPerPage*pageIndex / fileSchema["length"]);  //index of currently used file
@@ -52,8 +52,8 @@ export async function fillThumbnails() {
         //iterate until required number of objects reached or end of file-list reached
 
         //get parameters for current iteration
-        objIdx = pageIndex*objPerPage + curRenderedObj;     
-        objIdxFile = objIdx - fileIdx*fileSchema["length"]  
+        objIdx = pageIndex*objPerPage + curRenderedObj;
+        objIdxFile = objIdx - fileIdx*fileSchema["length"]
         let curFile = fileUploadElement.files[fileIdx];     //current file
 
         //read relevant file
@@ -74,7 +74,7 @@ export async function fillThumbnails() {
             METADATA["objIdxStartFile"] = objIdxFile;
         }
         METADATA["fileIdxEnd"] = fileIdx;   //before updating `filIdx` to avoid having non-existent file
-        
+
         //updates
         // console.log(objIdx + " " + objIdxFile)
         // console.log(curFile.name + " " + fileSchema["length"] + " " + fileIdx*fileSchema["length"] + " " + (fileIdx+1)*fileSchema["length"])
@@ -124,7 +124,7 @@ export function exportSelection({pageNumber=undefined} = {}) {
     //check for file suffix
     let fileSuffix = document.getElementById("filesuffix").value;
     fileSuffix = (fileSuffix === "") ? fileSuffix : "_" + fileSuffix
-    
+
     //relevant metadata
     pageNumber = (pageNumber === undefined) ? String(document.getElementById("pagenumber").value).padStart(4, 0) : pageNumber;
 
@@ -139,7 +139,7 @@ export function exportSelection({pageNumber=undefined} = {}) {
     let csvContent = [
         ["class", ...auxCols], //header
     ];  //array for object classes
-    
+
     //add respective objects to their selected class
     for (const obj of objClassification) {
         // console.log(Object.keys(obj.dataset))

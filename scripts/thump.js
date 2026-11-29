@@ -5,6 +5,7 @@ import { BASEPATH, METADATA, THUMBNAILS } from "./base/base.js";
 import { invertSelection, selectAll } from "./ui/globalSelectors.js";
 import { downloadExamples, downloadSchema, exportSelection, fillThumbnails } from "./ui/io.js";
 import { fillGrid, updateGridCell, updateGridGlobal } from "./ui/mosaicGrid.js";
+import { loadJSON } from "./utils.js";
 
 
 /**expose to window */
@@ -23,7 +24,7 @@ window.downloadExamples = downloadExamples;
 /**
  * creates temporary popup that disappears once `func` finished its execution
  * @param {Function} func
- *  - function to be run 
+ *  - function to be run
  * @param {String} msg
  *  - message to display
  */
@@ -49,7 +50,7 @@ async function showOverlayInfo(func, msg) {
 }
 
 /**
- * 
+ *
  * @param {Boolean} pageChange
  *  - whether the routines for a page-change shall be invoked
  */
@@ -102,18 +103,42 @@ window.addEventListener("DOMContentLoaded", () => {
 
     //set previous page number to current page
     const pageNumber = document.getElementById("pagenumber");
-    pageNumber.dataset["previous"] = pageNumber.value;    
+    pageNumber.dataset["previous"] = pageNumber.value;
 });
 
 /**executions */
-// for (let i = 0; i < 1; i++) {
-//     // console.log(`${BASEPATH}data/processed/processed_${String(i).padStart(4, "0")}.json`)
-//     Object.assign(THUMBNAILS, await loadJSON(`/data/processed/processed_${String(i).padStart(4, "0")}.json`));    //local file upload at startup
-// }
-// document.getElementById("numobjects").innerText = Object.keys(THUMBNAILS).length;
-// fillGrid();
-// updateGridGlobal();
-// updateGridCell({replot:true});
+/**
+ * - uploads examples and directly renders them
+ * - used for testing, development, debugging
+ */
+async function uploadExamples() {
+    //define files to upload
+    const files = [];
+    for (let i = 0; i < 9; i++) {
+        let name = `/data/examples/fink_${String(i).padStart(2, "0")}.json`
+        let content = await loadJSON(name);
+        let file = new File(
+           [JSON.stringify(content)],
+           name,
+           { type: 'application/json' },
+        );
+        files.push(file);
+    }
+
+    //assign files to a data transfer
+    const dataTransfer = new DataTransfer();
+    files.forEach(file => dataTransfer.items.add(file));
+
+    //upload (assign to input-element)
+    const fileUploadElement = document.getElementById("file-upload");
+    console.log(fileUploadElement);
+    fileUploadElement.files = dataTransfer.files;
+
+    //trigger `onChange` attribute of input element
+    fileUploadElement.dispatchEvent(new Event('change', { bubbles: true }));
+}
+uploadExamples();
+hideWelcome();  //for
 
 
 /**listeners */
@@ -145,7 +170,7 @@ document.addEventListener("keydown", (event) => {
     if (event.ctrlKey) {
         //get relevant elements
         const pageNumber = document.getElementById("pagenumber");
-        
+
         switch (event.key) {
             case "ArrowLeft":
                 thumbnailMosaicGridWrapper.scrollBy({

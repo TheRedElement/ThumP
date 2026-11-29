@@ -569,7 +569,7 @@ wheels = [
 
 [[package]]
 name = "fink-client"
-version = "10.0"
+version = "11.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "astropy" },
@@ -586,8 +586,9 @@ dependencies = [
     { name = "tabulate" },
     { name = "tqdm" },
 ]
+sdist = { url = "https://files.pythonhosted.org/packages/f3/90/f369aaeb9603cf0ec45ed95cbe3dda9dd78795928594798d4f11176a21f8/fink_client-11.0.tar.gz", hash = "sha256:8ca6cbf903f0aea00c0193f0d1b7ea3e60662132e598713266b2a19c683a9adc", size = 32278, upload-time = "2026-04-08T05:37:19.24Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/20/81/4c33353839f785881d85905a0c2cb368314e6f0cef34b5de6009322d05db/fink_client-10.0-py3-none-any.whl", hash = "sha256:bd7f87d251b7d986033cd93f3dc156e4c5bb6d210445bb132df4e9102912a7c8", size = 39049, upload-time = "2026-02-13T08:12:11.721Z" },
+    { url = "https://files.pythonhosted.org/packages/25/4d/8006ef1680ac96b5f9ee34ff7ed022be0b17d3f3befb31c2bb7f82cc6a51/fink_client-11.0-py3-none-any.whl", hash = "sha256:e5a2a6f10bf567906f5d6e9b28181862d1c3a3b45d64a7de3d4534d0b2affc81", size = 41658, upload-time = "2026-04-08T05:37:17.735Z" },
 ]
 
 [[package]]

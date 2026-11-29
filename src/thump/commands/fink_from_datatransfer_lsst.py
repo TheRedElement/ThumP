@@ -78,7 +78,7 @@ def main():
     fnames = sorted(glob.glob(args["pat"]))
     df = thpd.read_files(fnames)
     thpd.compile_files(df, chunklen=args["chunklen"], chunk_start=args["chunk_start"], nchunks=args["nchunks"], save_dir=args["save"], n_jobs=args["njobs"])
-    
+
     return
 
 if __name__ == "__main__":

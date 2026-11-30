@@ -4,12 +4,14 @@
 :root {
     --c_bg: #000000;
     --c_body_text: #ffffff;
-    --c_tre: #c80000;
+    --c_tre: #730017;
     --c_link: #c80000;
     --c_tre_1: #b1b1b1;
     --c_tre_2: #5f5f5f;
     --c_tre_3: #414141;
     --c_tre_4: #a10000;
+    --c_highlight_1: #00678f;
+    --c_highlight_2: #ffc40b;
     --s_ui: 1.0;    /* base scale for some fontsizes */
     --s_input: 1.0; /* base scale for input elements */
 }
@@ -332,13 +334,13 @@ section.thumbnail-mosaic {
     background-color: color-mix(in srgb, var(--c_tre_4) 40%, var(--c_bg) 60%);
 }
 .mosaic-grid .cell:has(input[value="good"]:checked) {
-    background-color: color-mix(in srgb, var(--c_tre_4) 90%, var(--c_bg) 10%);
-    outline: 4px solid var(--c_body_text);
-}
-.mosaic-grid .cell:has(input[value="maybe"]:checked) {
-    background-color: color-mix(in srgb, var(--c_tre_1) 70%, var(--c_bg) 30%);
+    background-color: var(--c_highlight_2);
     outline: 4px solid var(--c_body_text);
     color: var(--c_bg);
+}
+.mosaic-grid .cell:has(input[value="maybe"]:checked) {
+    background-color: var(--c_highlight_1);
+    outline: 4px solid var(--c_body_text);
 }
 :where(
     .mosaic-grid .cell:has(input[value="good"]:checked),

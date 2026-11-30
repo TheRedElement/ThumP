@@ -344,13 +344,32 @@ section.thumbnail-mosaic {
 }
 :where(
     .mosaic-grid .cell:has(input[value="good"]:checked),
-    .mosaic-grid .cell:has(input[value="maybe"]:checked)
  ) > * > a {
-    color: var(--c_bg);
+    color: color-mix(in srgb, var(--c_link) 90%, var(--c_bg) 30%);
+    
 }
 :where(
     .mosaic-grid .cell:has(input[value="good"]:checked),
+ ) > * > a:visited {
+    color: color-mix(in srgb, var(--c_link) 90%, var(--c_body_text) 50%);
+}
+:where(
     .mosaic-grid .cell:has(input[value="maybe"]:checked)
+ ) > * > a {
+    color: color-mix(in srgb, var(--c_link) 50%, var(--c_body_text) 100%);
+}
+:where(
+    .mosaic-grid .cell:has(input[value="maybe"]:checked)
+ ) > * > a:visited {
+    color: color-mix(in srgb, var(--c_link) 50%, var(--c_bg) 70%);
+}
+:where(
+    .mosaic-grid .cell:has(input[value="bad"]:checked)
+ ) > * > a {
+    color: color-mix(in srgb, var(--c_link) 50%, var(--c_body_text) 50%);
+}
+:where(
+    .mosaic-grid .cell:has(input[value="bad"]:checked)
  ) > * > a:visited {
     color: color-mix(in srgb, var(--c_link) 50%, var(--c_body_text) 50%);
 }
@@ -370,10 +389,6 @@ section.thumbnail-mosaic {
     -ms-transform: scale(var(--s_input));      /* IE 9 */
     -webkit-transform: scale(var(--s_input));  /* Chrome, Safari, Opera */
     transform: scale(var(--s_input));    
-}
-
-.mosaic-grid .cell .cell-header a {
-    color: color-mix(in srgb, var(--c_link) 30%, var(--c_body_text) 70%);
 }
 
 .mosaic-grid .cell .cell-header .cell-name {

@@ -13,17 +13,17 @@ const resizeObservers = [];
 
 /**definitions */
 /**
- * - plots `img` in `thumbnailElement` 
+ * - plots `img` in `thumbnailElement`
  * @param {Array} img
  *  - 2d-array
- *  - image to be displayed in a heatmap 
- * @param {HTMLElement} thumbnailElement 
+ *  - image to be displayed in a heatmap
+ * @param {HTMLElement} thumbnailElement
  *  - element that contains the `img`
  *  - can be styled in `css`
- * @param {Object} layout 
+ * @param {Object} layout
  *  - layout to use for plotly when creating the plot
  * @param {Object} config
- *  - config to use in plotly when creating the plot 
+ *  - config to use in plotly when creating the plot
  * @param {Object} globalOptions
  *  - kwargs, optional
  *  - global options extracted from the UI input
@@ -31,7 +31,7 @@ const resizeObservers = [];
 export function plotImg(img, thumbnailElement, layout, config, {
     globalOptions={colwidth: 100, rowheight: 100, zmin: "", zmax: ""},
     } = {}) {
-    
+
     //get ID
     const plotlyId = thumbnailElement.id.replace("thumbnail", "plotly");
 
@@ -47,7 +47,7 @@ export function plotImg(img, thumbnailElement, layout, config, {
     plotlyPlot.classList = ["plotly-plot"];
     plotlyPlot.id = plotlyId;
     plotlyPlotWrapper.appendChild(plotlyPlot);
-    
+
     //define trace
     let traces = [
         {
@@ -79,15 +79,15 @@ export function fillGrid({
     } = {}) {
 
     const globalOptions = getGlobalOptions();
-    
+
     //setup for placeholder mesh
     // const nObj = 10;    //number of placeholder objects to create
     // const resH = 10;     //resolution of placeholder mesh (height)
     // const resW = 10;     //resolution of placeholder mesh (width)
-    
+
     const mosaicElement = document.getElementById("thumbnail-mosaic");
     const mosaicGrid = mosaicElement.getElementsByClassName("mosaic-grid")[0];
-    
+
     if (redraw) {
         mosaicGrid.replaceChildren();       //clear children
         for (const ro of resizeObservers) {
@@ -129,7 +129,7 @@ export function fillGrid({
     const nObj = objIds.length;
     const cellNames = abcRange(nObj)
     for (let i = 0; i < nObj; i++) {
-        
+
         if (objIds[i] === "undefined") {
             //deal with problems in the dataset
             console.warn(`objId for obj ${i} is not defined... ignoring...`)
@@ -148,7 +148,7 @@ export function fillGrid({
                 let selectionCycle = {
                     bad: "maybe",
                     maybe: "good",
-                    good: "bad", 
+                    good: "bad",
                 };
                 if (event.target === event.currentTarget) {
                     //ignore if trigger is different than target (only activate if actual element and not its children are clicked )
@@ -177,7 +177,7 @@ export function fillGrid({
             cellNameContainer.className = "cell-name";
             cellNameContainer.innerText = cellNames[i];
             cellHeader.appendChild(cellNameContainer)
-    
+
             //selection interface
             const selectionContainer = document.createElement("form");
             selectionContainer.classList = ["selection-container"];
@@ -199,7 +199,7 @@ export function fillGrid({
                 selectionContainer.appendChild(selection);
             }
             cellHeader.appendChild(selectionContainer);
-            
+
             //label
             const labelElement = document.createElement("a");
             labelElement.textContent = objIds[i];
@@ -215,26 +215,26 @@ export function fillGrid({
             for (let thi = 0; thi < nThumbnails; thi++) {
                 //get current thumbnail
                 let img = THUMBNAILS[objIds[i]]["thumbnails"][thi];
-                
+
                 const thumbnailElement = document.createElement("div");
                 thumbnailElement.id = `thumbnail-${i}-${thi}`;
                 thumbnailElement.classList = ["thumbnail"];
                 thumbnailElement.dataset["objectId"] = objIds[i];   //save to have reference into `THUMBNAILS` for retrieving original data
                 thumbnailElement.dataset["thumbnailId"] = thi;      //save to have reference into `THUMBNAILS` for retrieving original data
                 thumbnailContainer.appendChild(thumbnailElement);
-    
+
                 // //generate placeholder data
                 // let imgW = randInt(resW-5, resW+5); //thumbnail sizes can change across thumbnails
                 // let imgH = randInt(resH-5, resH+5); //thumbnail sizes can change across thumbnails
                 // // let img = arrFunctions.randomNormal({num: imgW*imgH});
                 // let img = arrFunctions.linspace(-imgW*imgH/2,imgW*imgH/2,imgW*imgH)
                 // img = reshapeArr(img, [imgW,imgH]);
-    
+
                 //plot thumbnail
                 plotImg(img, thumbnailElement, layout, config, {globalOptions: globalOptions})
             };
             cellElement.appendChild(thumbnailContainer);
-    
+
             //add to parent
             mosaicGrid.appendChild(cellElement);
         };
@@ -249,7 +249,6 @@ export function fillGrid({
  */
 export function updateGridGlobal() {
     const globalOptions = getGlobalOptions();
-    // console.log(globalOptions)
 
     //global updates
     const mosaicGrid = document.getElementById("mosaic-grid");
@@ -282,7 +281,7 @@ export function updateGridCell({
     const thumbnailElements = document.getElementsByClassName("thumbnail");
     // const plotlyPlots = document.getElementsByClassName("plotly-plot");
     for (const thElement of thumbnailElements) {
-        
+
         //update layout
         thElement.getElementsByClassName("plotly-wrapper")[0].style.setProperty("width", `${globalOptions["colwidth"]}px`);
         thElement.getElementsByClassName("plotly-wrapper")[0].style.setProperty("height", `${globalOptions["rowheight"]}px`);
@@ -303,7 +302,7 @@ export function updateGridCell({
                     img[i][j] = parseMath(globalOptions["pixelmath"], {z: img[i][j]});
                 };
             };
-    
+
             //apply updates to traces
             let colorScale = colorScales[globalOptions["colorscale"]];
             colorScale = (colorScale === undefined) ? globalOptions["colorscale"] : colorScale;
@@ -325,7 +324,7 @@ export function updateGridCell({
                     yaxis: {
                         scaleanchor: "x",
                         scaleratio: 1,
-                    },                     
+                    },
                 };
             } else {
                 traceUpdate = [];    //clear update
@@ -341,7 +340,7 @@ export function updateGridCell({
                         x: xi,
                         y: yi,
                         ymin: (globalOptions["zmin"].length > 0) ? parseFloat(globalOptions["zmin"]) : Math.min(...img.flat()),
-                        ymax: (globalOptions["zmax"].length > 0) ? parseFloat(globalOptions["zmax"]) : Math.max(...img.flat()),            
+                        ymax: (globalOptions["zmax"].length > 0) ? parseFloat(globalOptions["zmax"]) : Math.max(...img.flat()),
                         type: "scatter",
                         mode: globalOptions["seriestype"],
                         showlegend: false,
@@ -355,7 +354,7 @@ export function updateGridCell({
                     },
                 };
             };
-    
+
             const plotlyPlot = thElement.getElementsByClassName("plotly-plot")[0];
             Plotly.deleteTraces(plotlyPlot, Array.from(Array(plotlyPlot.data.length).keys()));  //remove all existing traces
             Plotly.addTraces(plotlyPlot, traceUpdate);                                               //add updated versions of traces
@@ -369,14 +368,14 @@ export function updateGridCell({
 
     //cell headers
     const root = document.documentElement;
-    root.style.setProperty("--s_ui", globalOptions["uifontsize"]) 
-    root.style.setProperty("--s_input", globalOptions["uifontsize"]) 
+    root.style.setProperty("--s_ui", globalOptions["uifontsize"])
+    root.style.setProperty("--s_input", globalOptions["uifontsize"])
 }
 
 /**
  * - formats entire grid rows and columns
  * @param {Object} globalOptions
- *  - global options of the app 
+ *  - global options of the app
  */
 export function formatGridRowsCols(globalOptions) {
     const nRows = globalOptions["nrows"];
@@ -395,7 +394,7 @@ export function formatGridRowsCols(globalOptions) {
             curCells.map(cell => cell.classList.remove("col-highlight"));
         };
     };
-    
+
     // //highlight every n-th column
     // for (let i = 0; i < gridCells.length; i++) {
     //     const cell = gridCells[i];

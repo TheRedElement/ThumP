@@ -114,7 +114,7 @@ window.addEventListener("DOMContentLoaded", () => {
 async function uploadExamples() {
     //define files to upload
     const files = [];
-    for (let i = 0; i < 9; i++) {
+    for (let i = 0; i < 10; i++) {
         let name = `/data/examples/fink_${String(i).padStart(2, "0")}.json`
         let content = await loadJSON(name);
         let file = new File(
@@ -137,8 +137,8 @@ async function uploadExamples() {
     //trigger `onChange` attribute of input element
     fileUploadElement.dispatchEvent(new Event('change', { bubbles: true }));
 }
-uploadExamples();
-hideWelcome();  //for
+// uploadExamples();
+// hideWelcome();  //for dev/debugging
 
 
 /**listeners */

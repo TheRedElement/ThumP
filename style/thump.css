@@ -373,6 +373,7 @@ section.thumbnail-mosaic {
 }
 
 .mosaic-grid .cell .cell-header a {
+    color: color-mix(in srgb, var(--c_link) 30%, var(--c_body_text) 70%);
 }
 
 .mosaic-grid .cell .cell-header .cell-name {

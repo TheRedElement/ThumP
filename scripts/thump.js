@@ -137,8 +137,8 @@ async function uploadExamples() {
     //trigger `onChange` attribute of input element
     fileUploadElement.dispatchEvent(new Event('change', { bubbles: true }));
 }
-uploadExamples();
-hideWelcome();  //for dev/debugging
+// uploadExamples();
+// hideWelcome();  //for dev/debugging
 
 
 /**listeners */
